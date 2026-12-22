@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a2](https://github.com/OpenVoiceOS/ovos-microphone-plugin-files/tree/0.0.3a2) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-files/compare/0.0.3a1...0.0.3a2)
+
+**Merged pull requests:**
+
+- chore\(ci\): drop the broken Dependabot config [\#25](https://github.com/OpenVoiceOS/ovos-microphone-plugin-files/pull/25) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-files/tree/0.0.3a1) (2026-09-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-files/compare/0.0.2a9...0.0.3a1)
