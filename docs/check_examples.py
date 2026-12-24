@@ -31,7 +31,8 @@ def value(node):
 def class_info(source, name):
     cls = next(n for n in ast.parse(source).body if isinstance(n, ast.ClassDef) and n.name == name)
     fields = {n.target.id: value(n.value) for n in cls.body if isinstance(n, ast.AnnAssign)}
-    methods = {n.name for n in cls.body if isinstance(n, ast.FunctionDef)}
+    methods = {n.name: ", ".join(a.arg for a in n.args.args if a.arg != "self")
+               for n in cls.body if isinstance(n, ast.FunctionDef)}
     return fields, methods
 
 
@@ -96,11 +97,12 @@ if spec:
     same("chunk seconds", re.search(r"one chunk is ([\d.]+) seconds", audio).group(1),
          str(size // (width * channels) / rate))
     same("sample rate", set(re.findall(r"(\d+) Hz", audio + readme)) - {""}, {str(rate)})
-same("log message", "failed to process file" in text("ovos_microphone_plugin_files/__init__.py"), True)
+message = re.search(r"the plugin logs `([^`]+)`", audio).group(1)
+same("log message is in the code", message in text("ovos_microphone_plugin_files/__init__.py"), True)
 
 python = text("docs/python.md")
-documented = re.findall(r"^\| `(\w+)\(", python, re.M)
-same("documented methods", sorted(documented), sorted(methods))
+documented = dict(re.findall(r"^\| `(\w+)\(([^)]*)\)", python, re.M))
+same("documented methods and parameters", documented, methods)
 for code in re.findall(r"```python\n(.*?)```", python, re.S):
     compile(code, "docs/python.md", "exec")
     for name in re.findall(r"\bmic\.(\w+)", code):

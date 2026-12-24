@@ -51,7 +51,12 @@ The inner block is optional. It takes these keys:
 | `sample_channels` | `1` | The number of channels that the plugin reports. |
 | `chunk_size` | `4096` | The bytes in each chunk of audio. |
 
-The `sample_*` keys do not convert the audio. An unknown key makes the plugin fail to load.
+The `sample_*` keys do not convert the audio.
+
+The block also accepts `fallback_module`, the name of another microphone plugin.
+`ovos-plugin-manager` loads that plugin when this plugin fails to load.
+This needs a block for that plugin in `listener.microphone`. The block can be empty.
+An unknown key makes the plugin fail to load.
 
 ## First use
 

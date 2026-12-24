@@ -53,7 +53,7 @@ The class takes the [configuration keys](../README.md#configuration) as keyword 
 | `read_chunk()` | Returns the next chunk as `bytes`, or `None` when no chunk is queued and no file is being read. |
 | `stop()` | Removes the queued chunks and stops the watcher. |
 | `on_new_file(path)` | Reads one file and queues its chunks. It deletes the file when `autodelete` is `True`. |
-| `read_wave_file(path)` | A static method. It returns the audio data of one file, with the samples in `frame_data`. |
+| `read_wave_file(wave_file_path)` | A static method. It returns the audio data of one file, with the samples in `frame_data`. |
 
 Call `read_chunk()` only between `start()` and `stop()`. At other times it raises `AssertionError`.
 

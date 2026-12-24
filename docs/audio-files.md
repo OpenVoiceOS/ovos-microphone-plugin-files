@@ -22,7 +22,7 @@ flowchart LR
 
 - Make the folder before the listener starts.
 - Copy or write the file into the folder. The plugin reads it when the writer closes it.
-- Do not move a file into the folder. The plugin does not read a moved file.
+- Do not move a file into the folder. A move inside one file system only renames the file, and the plugin does not read a renamed file.
 
 The plugin also has these limits:
 
@@ -53,7 +53,7 @@ In wake word mode, the file must contain the wake word before the command.
 After the last chunk, `read_chunk` returns `None`. `ovos-dinkum-listener` then reads again and gets no silence from the plugin.
 For this reason, the file must end with the silence that ends the command.
 
-While no chunk is queued, `read_chunk` returns at once. The loop of the listener then runs without a pause.
+While no chunk is queued and no file is being read, `read_chunk` returns `None` at once. The loop of the listener then runs without a pause.
 
 ## After the read
 
